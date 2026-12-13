@@ -1,1 +1,140 @@
-{"active":false,"connections":{"Build Invoice Draft":{"main":[[{"index":0,"node":"Email Invoice Draft to Owner","type":"main"}]]},"New Order Webhook":{"main":[[{"index":0,"node":"Tidy Order Fields","type":"main"}]]},"Tidy Order Fields":{"main":[[{"index":0,"node":"Build Invoice Draft","type":"main"}]]}},"name":"02 - New Order to Invoice Draft","nodes":[{"id":"order-webhook","name":"New Order Webhook","notes":"EDIT ME: Replace this with your own order source — a webhook from your shop, a new row in a sheet, or a manual trigger for testing. Your order must send Order Number, Customer Name, Customer Email, Items, and Total.","parameters":{"httpMethod":"POST","path":"new-order","responseMode":"onReceived"},"position":[240,300],"type":"n8n-nodes-base.webhook","typeVersion":1},{"id":"tidy-order","name":"Tidy Order Fields","notes":"EDIT ME: Check the field names match what your order source actually sends, and set your currency and due date.","parameters":{"assignments":{"assignments":[{"id":"set-order-number","name":"OrderNumber","type":"string","value":"={{ $json.body.orderNumber }}"},{"id":"set-customer","name":"CustomerName","type":"string","value":"={{ $json.body.customerName }}"},{"id":"set-items","name":"Items","type":"string","value":"={{ $json.body.items }}"},{"id":"set-total","name":"Total","type":"number","value":"={{ $json.body.total }}"},{"id":"set-due-date","name":"DueDate","type":"string","value":"YOUR_DUE_DATE — EDIT ME, e.g. 14 days after the order date"}]},"options":{}},"position":[460,300],"type":"n8n-nodes-base.set","typeVersion":3},{"id":"build-invoice-draft","name":"Build Invoice Draft","notes":"EDIT ME: This builds a draft email for YOU to check. It does not send an invoice to the customer. Check the total by hand on the first few orders.","parameters":{"jsCode":"// EDIT ME: Change the business name, currency, and wording to your own.\nconst order = $input.first().json;\nreturn [{\n  json: {\n    subject: 'Invoice draft — Order ' + order.OrderNumber + ' — ' + order.CustomerName,\n    body: 'INVOICE DRAFT — CHECK BEFORE SENDING\\n\\nBusiness: YOUR BUSINESS NAME\\nCustomer: ' + order.CustomerName + '\\nOrder: ' + order.OrderNumber + '\\nItems: ' + order.Items + '\\nTotal: $' + order.Total + ' AUD\\nDue: ' + order.DueDate + '\\n\\nThis is a draft only. Check the total by hand before sending an invoice to the customer.'\n  }\n}];"},"position":[680,300],"type":"n8n-nodes-base.code","typeVersion":2},{"id":"send-draft-to-owner","name":"Email Invoice Draft to Owner","notes":"EDIT ME: Replace you@example.com with your own email address, and connect your own Gmail account. The draft goes to you, not the customer.","parameters":{"emailType":"text","message":"={{ $json.body }}","options":{},"sendTo":"you@example.com","subject":"={{ $json.subject }}"},"position":[900,300],"type":"n8n-nodes-base.gmail","typeVersion":2}],"pinData":{},"settings":{}}
+{
+  "active": false,
+  "connections": {
+    "Build Invoice Draft": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Email Invoice Draft to Owner",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "New Order Webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Tidy Order Fields",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Tidy Order Fields": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build Invoice Draft",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "name": "02 - New Order to Invoice Draft",
+  "nodes": [
+    {
+      "id": "order-webhook",
+      "name": "New Order Webhook",
+      "notes": "EDIT ME: Replace this with your own order source \u2014 a webhook from your shop, a new row in a sheet, or a manual trigger for testing. Your order must send Order Number, Customer Name, Customer Email, Items, and Total.",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-order",
+        "responseMode": "onReceived"
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1
+    },
+    {
+      "id": "tidy-order",
+      "name": "Tidy Order Fields",
+      "notes": "EDIT ME: Check the field names match what your order source actually sends, and set your currency and due date.",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-order-number",
+              "name": "OrderNumber",
+              "type": "string",
+              "value": "={{ $json.body.orderNumber }}"
+            },
+            {
+              "id": "set-customer",
+              "name": "CustomerName",
+              "type": "string",
+              "value": "={{ $json.body.customerName }}"
+            },
+            {
+              "id": "set-items",
+              "name": "Items",
+              "type": "string",
+              "value": "={{ $json.body.items }}"
+            },
+            {
+              "id": "set-total",
+              "name": "Total",
+              "type": "number",
+              "value": "={{ $json.body.total }}"
+            },
+            {
+              "id": "set-due-date",
+              "name": "DueDate",
+              "type": "string",
+              "value": "={{ ($json.body.dueDate || 'Set a due date, e.g. 14 days after the order date') }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        460,
+        300
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3
+    },
+    {
+      "id": "build-invoice-draft",
+      "name": "Build Invoice Draft",
+      "notes": "EDIT ME: This builds a draft email for YOU to check. It does not send an invoice to the customer. Check the total by hand on the first few orders.",
+      "parameters": {
+        "jsCode": "// EDIT ME: Change the business name, currency, and wording to your own.\nconst order = $input.first().json;\nreturn [{\n  json: {\n    subject: 'Invoice draft \u2014 Order ' + order.OrderNumber + ' \u2014 ' + order.CustomerName,\n    body: 'INVOICE DRAFT \u2014 CHECK BEFORE SENDING\\n\\nBusiness: YOUR BUSINESS NAME\\nCustomer: ' + order.CustomerName + '\\nOrder: ' + order.OrderNumber + '\\nItems: ' + order.Items + '\\nTotal: $' + order.Total + ' AUD\\nDue: ' + order.DueDate + '\\n\\nThis is a draft only. Check the total by hand before sending an invoice to the customer.'\n  }\n}];"
+      },
+      "position": [
+        680,
+        300
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "send-draft-to-owner",
+      "name": "Email Invoice Draft to Owner",
+      "notes": "EDIT ME: Replace you@example.com with your own email address, and connect your own Gmail account. The draft goes to you, not the customer.",
+      "parameters": {
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {},
+        "sendTo": "you@example.com",
+        "subject": "={{ $json.subject }}"
+      },
+      "position": [
+        900,
+        300
+      ],
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2
+    }
+  ],
+  "pinData": {},
+  "settings": {},
+  "version": "1.3.2"
+}

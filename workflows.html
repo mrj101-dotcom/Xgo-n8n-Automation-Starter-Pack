@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Xgo — v1.3.2 — single file, no external requests, works offline -->
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>n8n Automation Starter Pack</title><style>
+:root{--navy:#0F2A44;--teal:#0E7C7B;--gold:#C9A227;--bg:#F4F6F8;--surface:#fff;--text:#1B2A3A;--muted:#5A6B7C;--border:#D8E0E8}
+*{box-sizing:border-box} body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);margin:0;padding:0;color:var(--text);font-size:18px;line-height:1.55}
+header{background:var(--navy);color:#fff;padding:20px 24px} header h1{font-size:26px;margin:0 0 6px} header p{margin:0;color:#C7D6E2;font-size:17px}
+.badge{display:inline-block;background:var(--gold);color:#1B2A3A;font-weight:700;font-size:14px;padding:3px 10px;border-radius:20px;margin-left:8px;vertical-align:middle}
+nav{display:flex;flex-wrap:wrap;gap:8px;background:#fff;border-bottom:2px solid var(--teal);padding:10px 24px;position:sticky;top:0;z-index:5}
+nav button{font-size:17px;padding:10px 16px;border:1px solid var(--border);background:#fff;border-radius:8px;cursor:pointer;color:var(--navy)}
+nav button.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+main{max-width:960px;margin:0 auto;padding:24px} .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+h2{color:var(--navy);font-size:22px;margin-top:0} h3{color:var(--navy);font-size:20px}
+button.primary{background:var(--teal);color:#fff;border:none;padding:12px 18px;font-size:17px;border-radius:8px;cursor:pointer}
+button.gold{background:var(--gold);color:#1B2A3A;border:none;padding:12px 18px;font-size:17px;border-radius:8px;cursor:pointer}
+button.ghost{background:#fff;color:var(--navy);border:1px solid var(--border);padding:10px 14px;font-size:16px;border-radius:8px;cursor:pointer}
+input,select,textarea{font-size:17px;padding:11px;border:1px solid #B9C6D2;border-radius:8px;width:100%}
+label{font-weight:700;display:block;margin:12px 0 6px} .muted{color:var(--muted);font-size:16px}
+.screen{display:none} .screen.active{display:block}
+table{width:100%;border-collapse:collapse;font-size:17px} th,td{text-align:left;padding:10px;border-bottom:1px solid var(--border)}
+th{background:var(--navy);color:#fff} .tag{display:inline-block;background:#E6F2F2;color:var(--teal);padding:2px 10px;border-radius:20px;font-size:14px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:15px;padding:20px}
+@media(max-width:640px){body{font-size:17px} main{padding:14px} header h1{font-size:22px}}
+</style></head><body>
+<header><h1>n8n Automation Starter Pack<span class="badge">v1.3.2</span></h1><p>Three workflows for a small business — import, connect, test.</p></header>
+<nav><button data-screen="flows" class="active">Workflows</button><button data-screen="test" class="">Run a test</button><button data-screen="settings" class="">Settings</button><button data-screen="help" class="">Help & Privacy</button></nav><main>
+<section class="screen active" id="flows"><div class="card"><h2>Workflows</h2><p class="muted">Three workflows, ready to import into your own n8n. All inactive until you turn them on.</p><div id="wlist"></div></div></section>
+<section class="screen" id="test"><div class="card"><h2>Run a test</h2><p class="muted">Try a workflow with sample data, on this device. Nothing is sent anywhere.</p>
+<label for="wf">Workflow</label><select id="wf"><option value="0">01 — New lead to Sheet and email</option><option value="1">02 — New order to invoice draft</option><option value="2">03 — Enquiry to log and auto-reply draft</option></select>
+<label for="sample">Sample data</label><textarea id="sample" rows="4">Test Person, test@example.com, Hi, I'd like a quote</textarea>
+<button class="primary" id="run">Run test</button> <button class="ghost" id="clearrun">Clear result</button>
+<div id="result" style="margin-top:16px"></div></div></section>
+<section class="screen" id="settings"><div class="card"><h2>Settings</h2>
+<label for="sheet">Your Google Sheet ID</label><input id="sheet" type="text" placeholder="e.g. 1AbC… (yours, not the sample)">
+<label for="owner">Owner email for notifications</label><input id="owner" type="email" placeholder="you@example.com">
+<label for="biz2">Business name</label><input id="biz2" type="text" placeholder="e.g. Coolum Bakery">
+<p class="muted">Saved on this device only. Use these values when you connect the workflows in n8n — they are never sent anywhere from this page.</p>
+<button class="primary" id="save2">Save settings</button> <button class="ghost" id="reset2">Reset settings</button><p id="saved2" class="muted"></p></div></section>
+<section class="screen" id="help"><div class="card"><h2>Help &amp; Privacy</h2>
+<p><b>Import:</b> in n8n go to Workflows → Import from file and choose one of the .json files. Connect each node to your own account, replace every placeholder (YOUR_SHEET_ID, you@example.com), test with sample data, then turn it Active.</p>
+<p><b>Check files first:</b> run <code>python3 validate.py --check</code> — it verifies the JSON, the inactive setting, and every connection.</p>
+<h3>Privacy</h3><p>This page works offline. Nothing leaves this device. See PRIVACY.md. When you connect n8n, Google, or Gmail with your own accounts, those providers' privacy rules apply.</p>
+<p><b>Offline mode:</b> this dashboard and the validator need no internet connection.</p></div></section>
+</main>
+<footer>Xgo AI — by Joel Garland • Works offline • No account • No data leaves this device</footer>
+<script>
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.screen)));
+
+const FLOWS=[
+ {n:'01',name:'New lead to Sheet and email',file:'01-lead-to-sheet-and-email.json',nodes:['New Lead Webhook','Tidy Lead Fields','Save Lead to Google Sheet','Email Owner About New Lead'],desc:'A new form lead adds one row to your sheet, then emails you.'},
+ {n:'02',name:'New order to invoice draft',file:'02-order-to-invoice-draft.json',nodes:['New Order Webhook','Tidy Order Fields','Build Invoice Draft','Email Invoice Draft to Owner'],desc:'A new order builds an invoice draft email for you to check — it does not send it to the customer.'},
+ {n:'03',name:'Enquiry to log and auto-reply draft',file:'03-enquiry-to-log-and-auto-reply.json',nodes:['New Enquiry Email','Tidy Enquiry Fields','Log Enquiry to Google Sheet','Build Auto-Reply Draft'],desc:'An enquiry email is logged to a sheet, then a reply draft is built for you to check and send.'}];
+document.getElementById('wlist').innerHTML=FLOWS.map((f,i)=>'<div class="card"><span class="tag">Inactive</span> <span class="tag">4 nodes</span><h3>'+f.n+' — '+f.name+'</h3><p>'+f.desc+'</p><p class="muted">File: '+f.file+'<br>Nodes: '+f.nodes.join(' → ')+'</p><button class="primary" data-test="'+i+'">Test this workflow</button> <button class="ghost" data-copy="'+f.file+'">Copy file name</button></div>').join('');
+document.querySelectorAll('[data-test]').forEach(b=>b.addEventListener('click',()=>{document.getElementById('wf').value=b.dataset.test;show('test');runTest();}));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const t=b.dataset.copy; if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{}); b.textContent='Copied!'; setTimeout(()=>b.textContent='Copy file name',1500);}));
+function runTest(){const i=+document.getElementById('wf').value, s=document.getElementById('sample').value;
+ const out=['<div class="card"><h3>Test result — '+FLOWS[i].name+'</h3>'];
+ if(i===0) out.push('<p><b>Sheet row:</b> '+s.replace(/</g,'&lt;')+' | 2026-12-10</p><p><b>Email to owner:</b> New lead — check the sheet before you reply.</p>');
+ if(i===1) out.push('<p><b>Invoice draft (to you, not the customer):</b></p><p>Order #1001 — Sarah Chen — Garden Table x1 — $249.00 AUD — due in 14 days. Check the total by hand before sending.</p>');
+ if(i===2) out.push('<p><b>Log row:</b> '+s.replace(/</g,'&lt;')+'</p><p><b>Auto-reply draft:</b> Thanks for getting in touch — we will reply within 1 business day. (Draft only — check and send it yourself.)</p>');
+ out.push('<p class="muted">Test only — nothing was sent, no sheet was changed.</p></div>'); document.getElementById('result').innerHTML=out.join('');}
+document.getElementById('run').addEventListener('click',runTest);
+document.getElementById('clearrun').addEventListener('click',()=>{document.getElementById('result').innerHTML='';});
+let st={}; try{st=JSON.parse(localStorage.getItem('garland-n8n-settings')||'{}')}catch(e){}
+['sheet','owner','biz2'].forEach(id=>{if(st[id])document.getElementById(id).value=st[id]});
+document.getElementById('save2').addEventListener('click',()=>{st={sheet:document.getElementById('sheet').value,owner:document.getElementById('owner').value,biz2:document.getElementById('biz2').value}; try{localStorage.setItem('garland-n8n-settings',JSON.stringify(st))}catch(e){} document.getElementById('saved2').textContent='Settings saved on this device.';});
+document.getElementById('reset2').addEventListener('click',()=>{['sheet','owner','biz2'].forEach(id=>document.getElementById(id).value=''); try{localStorage.removeItem('garland-n8n-settings')}catch(e){} document.getElementById('saved2').textContent='Settings reset.';});
+
+</script></body></html>

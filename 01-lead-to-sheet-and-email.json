@@ -1,1 +1,153 @@
-{"active":false,"connections":{"New Lead Webhook":{"main":[[{"index":0,"node":"Tidy Lead Fields","type":"main"}]]},"Save Lead to Google Sheet":{"main":[[{"index":0,"node":"Email Owner About New Lead","type":"main"}]]},"Tidy Lead Fields":{"main":[[{"index":0,"node":"Save Lead to Google Sheet","type":"main"}]]}},"name":"01 - New Lead to Sheet and Email","nodes":[{"id":"lead-webhook","name":"New Lead Webhook","notes":"EDIT ME: Replace this with your own form tool if you do not use a webhook. Your form must send Name, Email, Phone, and Message.","parameters":{"httpMethod":"POST","path":"new-lead","responseMode":"onReceived"},"position":[240,300],"type":"n8n-nodes-base.webhook","typeVersion":1},{"id":"tidy-lead","name":"Tidy Lead Fields","notes":"EDIT ME: Check the field names match what your form actually sends.","parameters":{"assignments":{"assignments":[{"id":"set-name","name":"Name","type":"string","value":"={{ $json.body.name }}"},{"id":"set-email","name":"Email","type":"string","value":"={{ $json.body.email }}"},{"id":"set-phone","name":"Phone","type":"string","value":"={{ $json.body.phone }}"},{"id":"set-message","name":"Message","type":"string","value":"={{ $json.body.message }}"},{"id":"set-date","name":"Date","type":"string","value":"={{ $now.toISO() }}"}]},"options":{}},"position":[460,300],"type":"n8n-nodes-base.set","typeVersion":3},{"id":"save-to-sheet","name":"Save Lead to Google Sheet","notes":"EDIT ME: Replace YOUR_SHEET_ID with your own spreadsheet ID, and connect your own Google account. Sheet must have columns: Name, Email, Phone, Message, Date.","parameters":{"columns":{"mappingMode":"defineBelow","value":{"Date":"={{ $json.Date }}","Email":"={{ $json.Email }}","Message":"={{ $json.Message }}","Name":"={{ $json.Name }}","Phone":"={{ $json.Phone }}"}},"documentId":"YOUR_SHEET_ID","operation":"append","options":{},"sheetName":"Leads"},"position":[680,300],"type":"n8n-nodes-base.googleSheets","typeVersion":4},{"id":"notify-owner","name":"Email Owner About New Lead","notes":"EDIT ME: Replace you@example.com with your own email address, and connect your own Gmail account.","parameters":{"emailType":"text","message":"A new lead came in.\n\nName: {{ $json.Name }}\nEmail: {{ $json.Email }}\nPhone: {{ $json.Phone }}\nMessage: {{ $json.Message }}\nDate: {{ $json.Date }}\n\nCheck the Leads sheet before you reply.","options":{},"sendTo":"you@example.com","subject":"New lead: {{ $json.Name }}"},"position":[900,300],"type":"n8n-nodes-base.gmail","typeVersion":2}],"pinData":{},"settings":{}}
+{
+  "active": false,
+  "connections": {
+    "New Lead Webhook": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Tidy Lead Fields",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Save Lead to Google Sheet": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Email Owner About New Lead",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Tidy Lead Fields": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Save Lead to Google Sheet",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "name": "01 - New Lead to Sheet and Email",
+  "nodes": [
+    {
+      "id": "lead-webhook",
+      "name": "New Lead Webhook",
+      "notes": "EDIT ME: Replace this with your own form tool if you do not use a webhook. Your form must send Name, Email, Phone, and Message.",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "new-lead",
+        "responseMode": "onReceived"
+      },
+      "position": [
+        240,
+        300
+      ],
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1
+    },
+    {
+      "id": "tidy-lead",
+      "name": "Tidy Lead Fields",
+      "notes": "EDIT ME: Check the field names match what your form actually sends.",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "set-name",
+              "name": "Name",
+              "type": "string",
+              "value": "={{ $json.body.name }}"
+            },
+            {
+              "id": "set-email",
+              "name": "Email",
+              "type": "string",
+              "value": "={{ $json.body.email }}"
+            },
+            {
+              "id": "set-phone",
+              "name": "Phone",
+              "type": "string",
+              "value": "={{ $json.body.phone }}"
+            },
+            {
+              "id": "set-message",
+              "name": "Message",
+              "type": "string",
+              "value": "={{ $json.body.message }}"
+            },
+            {
+              "id": "set-date",
+              "name": "Date",
+              "type": "string",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        460,
+        300
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3
+    },
+    {
+      "id": "save-to-sheet",
+      "name": "Save Lead to Google Sheet",
+      "notes": "EDIT ME: Replace YOUR_SHEET_ID with your own spreadsheet ID, and connect your own Google account. Sheet must have columns: Name, Email, Phone, Message, Date.",
+      "parameters": {
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $json.Date }}",
+            "Email": "={{ $json.Email }}",
+            "Message": "={{ $json.Message }}",
+            "Name": "={{ $json.Name }}",
+            "Phone": "={{ $json.Phone }}"
+          }
+        },
+        "documentId": "YOUR_SHEET_ID",
+        "operation": "append",
+        "options": {},
+        "sheetName": "Leads"
+      },
+      "position": [
+        680,
+        300
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4
+    },
+    {
+      "id": "notify-owner",
+      "name": "Email Owner About New Lead",
+      "notes": "EDIT ME: Replace you@example.com with your own email address, and connect your own Gmail account.",
+      "parameters": {
+        "emailType": "text",
+        "message": "A new lead came in.\n\nName: {{ $json.Name }}\nEmail: {{ $json.Email }}\nPhone: {{ $json.Phone }}\nMessage: {{ $json.Message }}\nDate: {{ $json.Date }}\n\nCheck the Leads sheet before you reply.",
+        "options": {},
+        "sendTo": "you@example.com",
+        "subject": "New lead: {{ $json.Name }}"
+      },
+      "position": [
+        900,
+        300
+      ],
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2
+    }
+  ],
+  "pinData": {},
+  "settings": {},
+  "version": "1.3.2"
+}
